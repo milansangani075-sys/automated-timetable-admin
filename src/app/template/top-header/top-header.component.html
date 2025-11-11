@@ -1,0 +1,417 @@
+        <!-- BEGIN: Top Menu -->
+        <nav class="top-nav">
+            <ul>
+                <li>
+                    <a routerLink="dashboard" routerLinkActive="top-menu--active" class="top-menu">
+                        <div class="top-menu__icon"> 
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="home" data-lucide="home" class="lucide lucide-home"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                        </div>
+                        <div class="top-menu__title"> 
+                            Dashboard 
+                            <!-- <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="chevron-down" data-lucide="chevron-down" class="top-menu__sub-icon"><polyline points="6 9 12 15 18 9"></polyline></svg> -->
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a routerLink="/buildings" routerLinkActive="top-menu--active" class="top-menu">
+                        <div class="top-menu__icon"> 
+                            <!-- <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="home" data-lucide="home" class="lucide lucide-home"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="list" data-lucide="list"
+                                class="lucide lucide-list block mx-auto">
+                            </svg> -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="buildings" data-lucide="buildings" class="lucide lucide-buildings block mx-auto">
+                            <!-- left building -->
+                            <rect x="3" y="9" width="5" height="12" rx="1" ry="1"></rect>
+                            <path d="M5.5 12h0 M5.5 15h0 M5.5 18h0"></path>
+                            <!-- center building -->
+                            <rect x="10" y="5" width="6" height="16" rx="1" ry="1"></rect>
+                            <path d="M13 8h0 M13 11h0 M13 14h0 M13 17h0"></path>
+                            <!-- right building -->
+                            <rect x="18" y="11" width="3" height="10" rx="1" ry="1"></rect>
+                            <!-- ground line -->
+                            <line x1="2" y1="21" x2="22" y2="21"></line>
+                            </svg>
+                        </div>
+
+                        <div class="top-menu__title"> 
+                            Infrastructure 
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="chevron-down" data-lucide="chevron-down" class="top-menu__sub-icon"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                    </a>
+
+                    <ul class="">
+                        <li>
+                            <a routerLink="/buildings" class="top-menu">
+                                <div class="top-menu__icon"> 
+                                    <!-- <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="home" data-lucide="home" class="lucide lucide-home"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="list" data-lucide="list"
+                                        class="lucide lucide-list block mx-auto">
+                                    </svg> -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="buildings" data-lucide="buildings" class="lucide lucide-buildings block mx-auto">
+                                    <!-- left building -->
+                                    <rect x="3" y="9" width="5" height="12" rx="1" ry="1"></rect>
+                                    <path d="M5.5 12h0 M5.5 15h0 M5.5 18h0"></path>
+                                    <!-- center building -->
+                                    <rect x="10" y="5" width="6" height="16" rx="1" ry="1"></rect>
+                                    <path d="M13 8h0 M13 11h0 M13 14h0 M13 17h0"></path>
+                                    <!-- right building -->
+                                    <rect x="18" y="11" width="3" height="10" rx="1" ry="1"></rect>
+                                    <!-- ground line -->
+                                    <line x1="2" y1="21" x2="22" y2="21"></line>
+                                    </svg>
+                                </div>
+                                <div class="top-menu__title"> Building </div>
+                            </a>
+                        </li>
+                        
+                        <li>
+                            <a routerLink="/buildings/rooms" class="top-menu">
+                                <div class="top-menu__icon"> 
+                                    <!-- <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="home" data-lucide="home" class="lucide lucide-home"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="list" data-lucide="list"
+                                        class="lucide lucide-list block mx-auto">
+                                    </svg> -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="rooms" data-lucide="rooms" class="lucide lucide-rooms block mx-auto">
+                                    <!-- door frame -->
+                                    <rect x="6" y="3" width="12" height="18" rx="1" ry="1"></rect>
+                                    <!-- door panel edge -->
+                                    <line x1="12" y1="3" x2="12" y2="21"></line>
+                                    <!-- knob -->
+                                    <circle cx="14.5" cy="12" r="1"></circle>
+                                    </svg>
+                                </div>
+                                <div class="top-menu__title"> Rooms </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a routerLink="/buildings/departments" class="top-menu">
+                                <div class="top-menu__icon"> 
+                                    <!-- <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="home" data-lucide="home" class="lucide lucide-home"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="list" data-lucide="list"
+                                        class="lucide lucide-list block mx-auto">
+                                    </svg> -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="departments" data-lucide="departments" class="lucide lucide-departments block mx-auto">
+                                    <!-- top box -->
+                                    <rect x="9" y="3" width="6" height="4" rx="1" ry="1"></rect>
+                                    <!-- connectors -->
+                                    <line x1="12" y1="7" x2="12" y2="12"></line>
+                                    <line x1="6" y1="12" x2="18" y2="12"></line>
+                                    <line x1="6" y1="12" x2="6" y2="17"></line>
+                                    <line x1="12" y1="12" x2="12" y2="17"></line>
+                                    <line x1="18" y1="12" x2="18" y2="17"></line>
+                                    <!-- bottom boxes -->
+                                    <rect x="3" y="17" width="6" height="4" rx="1" ry="1"></rect>
+                                    <rect x="9" y="17" width="6" height="4" rx="1" ry="1"></rect>
+                                    <rect x="15" y="17" width="6" height="4" rx="1" ry="1"></rect>
+                                    </svg>
+                                </div>
+                                <div class="top-menu__title"> Department </div>
+                            </a>
+                        </li>
+                    </ul>
+
+                </li>
+                 <li>
+                    <a routerLink="/study-programs" routerLinkActive="top-menu--active" class="top-menu">
+                        <div class="top-menu__icon"> 
+                            <!-- <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="home" data-lucide="home" class="lucide lucide-home"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="list" data-lucide="list"
+                                class="lucide lucide-list block mx-auto">
+                            </svg> -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="study-programs" data-lucide="study-programs" class="lucide lucide-study-programs block mx-auto">
+                            <!-- cap top -->
+                            <path d="M22 7l-10-4L2 7l10 4 10-4Z"></path>
+                            <!-- tassel -->
+                            <path d="M12 11v6"></path>
+                            <circle cx="12" cy="19" r="1"></circle>
+                            <!-- cap base (simple arc) -->
+                            <path d="M6 13c0 2 3 3 6 3s6-1 6-3"></path>
+                            </svg>
+                        </div>
+
+                        <div class="top-menu__title"> 
+                            Study Programs
+                            <!-- <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="chevron-down" data-lucide="chevron-down" class="top-menu__sub-icon"><polyline points="6 9 12 15 18 9"></polyline></svg> -->
+                        </div>
+                    </a>
+                </li>
+
+                <li>
+                    <a routerLink="/professors" routerLinkActive="top-menu--active" class="top-menu">
+                        <div class="top-menu__icon"> 
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="users" data-lucide="users" class="lucide lucide-users block mx-auto"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 00-3-3.87"></path><path d="M16 3.13a4 4 0 010 7.75"></path></svg>
+                        </div>
+                        <div class="top-menu__title"> 
+                            Professors 
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="chevron-down" data-lucide="chevron-down" class="top-menu__sub-icon"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                    </a>
+                    <ul class="">
+                        <li>
+                            <a routerLink="/professors/details" class="top-menu">
+                                <div class="top-menu__icon"> 
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="terminal" data-lucide="terminal"
+                                        class="lucide lucide-terminal block mx-auto">
+                                        <polyline points="4 17 10 11 4 5"></polyline>
+                                        <!-- <line x1="12" y1="19" x2="20" y2="19"></line> -->
+                                    </svg>
+                                </div>
+                                <div class="top-menu__title"> Professors </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a routerLink="/professors/availability" class="top-menu">
+                                <div class="top-menu__icon"> 
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="terminal" data-lucide="terminal"
+                                        class="lucide lucide-terminal block mx-auto">
+                                        <polyline points="4 17 10 11 4 5"></polyline>
+                                        <!-- <line x1="12" y1="19" x2="20" y2="19"></line> -->
+                                    </svg>
+                                </div>
+                                <div class="top-menu__title"> Professors Availability </div>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li>
+                    <a routerLink="/timetable/time-slots" routerLinkActive="top-menu--active" class="top-menu">
+                        <div class="top-menu__icon"> 
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="calendar" data-lucide="calendar" class="lucide lucide-calendar block mx-auto"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        </div>
+                        <div class="top-menu__title"> 
+                            Time slots 
+                            <!-- <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="chevron-down" data-lucide="chevron-down" class="top-menu__sub-icon"><polyline points="6 9 12 15 18 9"></polyline></svg> -->
+                        </div>
+                    </a>
+                    <!-- <ul class="">
+                        <li>
+                            <a routerLink="/timetable/time-slots" class="top-menu">
+                                <div class="top-menu__icon"> 
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="terminal" data-lucide="terminal"
+                                        class="lucide lucide-terminal block mx-auto">
+                                        <polyline points="4 17 10 11 4 5"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="top-menu__title"> Time Slots </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a routerLink="/timetable/blocked-slots" class="top-menu">
+                                <div class="top-menu__icon"> 
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="terminal" data-lucide="terminal"
+                                        class="lucide lucide-terminal block mx-auto">
+                                        <polyline points="4 17 10 11 4 5"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="top-menu__title"> Blocked Slots </div>
+                            </a>
+                        </li>
+                    </ul> -->
+                </li>
+                <li>
+                    <a routerLink="/rules-policy" routerLinkActive="top-menu--active" class="top-menu">
+                        <div class="top-menu__icon"> 
+                            <!-- <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="home" data-lucide="home" class="lucide lucide-home"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="list" data-lucide="list"
+                                class="lucide lucide-list block mx-auto">
+                            </svg> -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="clipboard" data-lucide="clipboard"
+                                class="lucide lucide-clipboard block mx-auto">
+                                <path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"></path>
+                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                <line x1="10" y1="10" x2="17" y2="10"></line>
+                                <line x1="10" y1="14" x2="17" y2="14"></line>
+                                <line x1="10" y1="18" x2="17" y2="18"></line>
+                                <line x1="7" y1="10" x2="7.01" y2="10"></line>
+                                <line x1="7" y1="14" x2="7.01" y2="14"></line>
+                                <line x1="7" y1="18" x2="7.01" y2="18"></line>
+                            </svg>
+                        </div>
+
+                        <div class="top-menu__title"> 
+                            Rules & Policy 
+                            <!-- <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="chevron-down" data-lucide="chevron-down" class="top-menu__sub-icon"><polyline points="6 9 12 15 18 9"></polyline></svg> -->
+                        </div>
+                    </a>
+                </li>
+
+                <li>
+                    <a routerLink="/generate-timetable" routerLinkActive="top-menu--active" class="top-menu">
+                        <div class="top-menu__icon"> 
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="calendar" data-lucide="calendar" class="lucide lucide-calendar block mx-auto"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        </div>
+                        <div class="top-menu__title"> 
+                            Generate Timetable 
+                        </div>
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+        <!-- END: Top Menu -->
+
+
+
+
+<!-- START: Notification area -->
+<div *ngIf="isAlertBox == 'BasicAlert'" class="toastify on toastify-center toastify-top w-3/5"
+    style="transform: translate(0px, 0px); top: 15px;">
+    <div class="toastify-content flex flex-col sm:flex-row _srucrc70o">
+        <div class="font-medium">{{AlertBoxMessage.message}}</div><a
+            class="font-medium text-primary dark:text-slate-400 mt-1 sm:mt-0 sm:ml-40"
+            >{{AlertBoxMessage.title}}</a>
+    </div>
+    <span class="toast-close" (click)="hideAlert()"></span>
+    <div class="progress active"></div>
+</div>
+
+<div *ngIf="isAlertBox == 'ConfirmAlert'" class="toastify on toastify-center toastify-top w-3/5"
+    style="transform: translate(0px, 0px); top: 15px;">
+
+    <div class="box px-5 pt-5 pb-3">
+        <div class=" flex _srucrc70o">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide text-warning">
+                    <path d="M21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21H20A2 2 0 0 0 21.73 18Z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+    
+            <div class="ml-4 mr-4">
+                <div class="font-medium">{{AlertBoxMessage.title}}</div>
+                <div class="text-slate-500 mt-1">{{AlertBoxMessage.message}}</div>
+            </div>
+        </div>
+        <!-- Confirm & Cancel buttons -->
+        <div class="flex justify-end mt-2">
+          <button class="btn btn-danger btn-sm mr-2" (click)="handleConfirm(false)">Cancel</button>
+          <button class="btn btn-primary btn-sm" (click)="handleConfirm(true)">Confirm</button>
+        </div>
+        
+    </div>
+
+</div>
+
+
+<div *ngIf="isAlertBox.includes('Notify')" class="toastify on toastify-center toastify-top w-3/5"
+    style="transform: translate(0px, 0px); top: 15px;" (mouseenter)="stopProgressBar()" (mouseleave)="startProgressBar()">
+    <div class="toastify-content flex _srucrc70o">
+        <ng-container *ngIf="isAlertBox == 'SuccessNotify'">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="lucide text-success">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <div class="progress active bg-success" [style.width.%]="getProgressBarWidth()"></div>
+        </ng-container>
+        <ng-container *ngIf="isAlertBox == 'WarningNotify'">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="lucide text-warning">
+                <path d="M21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21H20A2 2 0 0 0 21.73 18Z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <div class="progress active bg-warning" [style.width.%]="getProgressBarWidth()"></div>
+        </ng-container>
+        <ng-container *ngIf="isAlertBox == 'ErrorNotify'">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="lucide text-danger">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="15" y1="9" x2="9" y2="15"></line>
+                <line x1="9" y1="9" x2="15" y2="15"></line>
+            </svg>
+            <div class="progress active bg-danger" [style.width.%]="getProgressBarWidth()"></div>
+        </ng-container>
+        <div class="ml-4 mr-4">
+            <div class="font-medium">{{AlertBoxMessage.title}}</div>
+            <div class="text-slate-500 mt-1">{{AlertBoxMessage.message}}</div>
+        </div>
+    </div>
+    <span class="toast-close" (click)="hideAlert()"></span>
+</div>
+
+<!-- END: Notification area -->
+
+<div *ngIf="isLoading" disabled class="loading-data" (click)="$event.stopPropagation();false">
+    <div class="loader">
+        <svg style="position:absolute;left: 38px;top: 60px;" width="36" viewBox="0 0 70 80" xmlns="http://www.w3.org/2000/svg"
+            fill="#2d3748" class="">
+            <g transform="matrix(1 0 0 -1 0 80)">
+                <rect width="10" height="80" rx="3">
+                    <animate attributeName="height" begin="0s" dur="5s" values="10;50;33;5;45;23;3;33;12;14;35;10"
+                    calcMode="linear" repeatCount="indefinite"></animate>
+                </rect>
+                <rect x="15" width="10" height="20" rx="3">
+                    <animate attributeName="height" begin="0s" dur="4.3s"
+                        values="20;45;57;80;64;32;66;45;64;23;66;13;64;56;34;34;2;23;76;79;20" calcMode="linear"
+                        repeatCount="indefinite"></animate>
+                    <animate attributeName="fill-opacity" begin="0s" dur="1.5s" values="1;.2;1" calcMode="linear" repeatCount="indefinite"></animate>
+
+                </rect>
+                <rect x="30" width="10" height="50" rx="3">
+                    <animate attributeName="height" begin="0s" dur="1.4s" values="50;34;78;23;56;23;34;76;80;54;21;50"
+                        calcMode="linear" repeatCount="indefinite"></animate>
+                </rect>
+                <rect x="45" width="10" height="30" rx="3">
+                    <animate attributeName="height" begin="0s" dur="3s" values="30;45;13;65;15;40;12;70;34;20;70;30"
+                        calcMode="linear" repeatCount="indefinite"></animate>
+                </rect>
+                <rect x="60" width="10" height="30" rx="3">
+                    <animate attributeName="height" begin="0s" dur="4s" values="5;35;13;40;15;40;12;20;10;20;40;5"
+                        calcMode="linear" repeatCount="indefinite"></animate>
+                </rect>
+            </g>
+        </svg>
+        <svg style="position:absolute" width="120" viewBox="0 0 57 57" xmlns="http://www.w3.org/2000/svg" class="">
+            <g fill="none" fill-rule="evenodd">
+                <g transform="translate(1 1)">
+                    <circle cx="5" cy="50" r="2" fill="#2d3748">
+                        <animate attributeName="cy" begin="0s" dur="1.5s" values="50;50;50;50" calcMode="linear"
+                            repeatCount="indefinite"></animate>
+                            <animate attributeName="cx" begin="0s" dur="1.5s" values="5;49;49;5" calcMode="linear"
+                            repeatCount="indefinite"></animate>
+                            <!-- <animate attributeName="fill-opacity" begin="0s" dur="1.5s" values="1;.2;1" calcMode="linear" repeatCount="indefinite"></animate> -->
+                    </circle>
+                    <circle cx="27" cy="5" r="2" fill="#2d3748">
+                        <animate attributeName="cy" begin="0s" dur="1.5s" from="5" to="5" values="50;5;50;50" calcMode="linear"
+                            repeatCount="indefinite"></animate>
+                        <animate attributeName="cx" begin="0s" dur="1.5s" from="27" to="27" values="5;27;49;5"
+                            calcMode="linear" repeatCount="indefinite"></animate>
+                    </circle>
+                    <circle cx="27" cy="5" r="2" fill="#2d3748">
+                        <animate attributeName="cy" begin="0s" dur="1.5s" from="5" to="5" values="50;50;5;50" calcMode="linear"
+                            repeatCount="indefinite"></animate>
+                        <animate attributeName="cx" begin="0s" dur="1.5s" from="27" to="27" values="5;49;27;5"
+                            calcMode="linear" repeatCount="indefinite"></animate>
+                        <!-- <animate attributeName="fill-opacity" begin="0s" dur="1s" values="1;.2;1" calcMode="linear" repeatCount="indefinite"></animate> -->
+                    </circle>
+                    <!-- <circle cx="49" cy="50" r="2" fill="#2d3748">
+                        <animate attributeName="cy" begin="0s" dur="1.5s" values="50;50;5;50" calcMode="linear"
+                            repeatCount="indefinite"></animate>
+                        <animate attributeName="cx" from="49" to="49" begin="0s" dur="1.5s" values="49;5;27;49"
+                            calcMode="linear" repeatCount="indefinite"></animate>
+                            <animate attributeName="fill-opacity" begin="0s" dur="1s" values="1;.2;1" calcMode="linear" repeatCount="indefinite"></animate>
+                    </circle> -->
+                </g>
+            </g>
+        </svg>
+
+
+    </div>
+</div>

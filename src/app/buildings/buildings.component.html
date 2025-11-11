@@ -1,0 +1,224 @@
+<div class="grid grid-cols-12 gap-6">
+    <div class="col-span-12 2xl:col-span-9">
+        <div class="grid grid-cols-12 gap-6">
+            <!-- BEGIN: General Report -->
+            <div class="col-span-12 mt-8">
+                <div class="intro-y flex items-center h-10">
+                    <h2 class="text-lg font-medium truncate mr-5">
+                        Buildings Management
+                    </h2>
+                    <button type="button" (click)="addRow()" class="ml-auto btn btn-outline-primary">+ New
+                        Building</button>
+                </div>
+                <div class="grid grid-cols-12 gap-6 mt-5">
+                    <!-- BEGIN: Pagination -->
+
+                    <div *ngIf="false" class="intro-y col-span-12 flex flex-wrap xl:flex-nowrap items-center mt-2">
+                        <div class="flex w-full sm:w-auto">
+
+                            <select name="limitPerPageSelect" class="w-20 form-select box mt-3 sm:mt-0">
+                                <option value="5">5</option>
+                                <option value="10">10</option>
+                                <option value="25">25</option>
+                                <option value="35">35</option>
+                                <option value="50">50</option>
+                            </select>
+
+                            <!-- <div class="w-60 relative text-slate-500 ml-2">
+                                    <input type="text" class="form-control w-60 box pr-10" placeholder="Search by invoice...">
+                                    <i class="w-4 h-4 absolute my-auto inset-y-0 mr-3 right-0">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="stroke-1.5 absolute inset-y-0 right-0 w-4 h-4 my-auto"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                                    </i> 
+                                </div> -->
+
+                        </div>
+                        <div class="xl:block mx-auto text-slate-500">
+                            Showing entries
+                        </div>
+
+                        <div class="w-full xl:w-auto flex items-center mt-3 xl:mt-0">
+
+                            <!-- <button class="btn box flex items-center text-slate-600 dark:text-slate-300 zoom-in"
+                                    data-tw-toggle="modal" data-tw-target="#edit-hsn-modal">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        class="block mx-auto mr-1">
+                                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                    </svg>
+                                    Edit HSN
+                                </button> -->
+
+                        </div>
+                    </div>
+                    <!-- END: Pagination -->
+
+                    <!-- Table View -->
+                    <div class="intro-y col-span-12 overflow-auto 2xl:overflow-visible">
+                        <form>
+                            <div class="box p-5 rounded-md">
+
+                                <div class="overflow-auto">
+                                    <table class="table table-bordered table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Code</th>
+                                                <th>Name</th>
+                                                <th>Status</th>
+                                                <th class="w-44">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <ng-container *ngIf="buildingsList != null && buildingsList.length > 0;">
+                                                <ng-container *ngFor="let row of buildingsList; let i = index">
+                                                    <tr *ngIf="editIndex !== i">
+                                                        <td>{{ i+1 }}</td>
+                                                        <td class="relative">
+                                                            {{ row.code }}
+                                                        </td>
+                                                        <td>{{ row.name }}</td>
+                                                        <td>
+                                                            <span *ngIf="row.status" class="cursor-pointer px-2 py-1 rounded-full bg-success text-white mr-1">Active</span>    
+                                                            <span *ngIf="!row.status" class="cursor-pointer px-2 py-1 rounded-full bg-danger text-white mr-1">Block</span>    
+                                                        </td>
+                                                        <td>
+                                                            <div class="flex flex-wrap">
+                                                                <button
+                                                                    class="flex-1 btn btn-primary-soft btn-sm w-12 mr-2"
+                                                                    [disabled]="editIndex != -1" (click)="editSaved(i)">
+                                                                    <svg xmlns="http://www.w3.org/2000/svg" width="18"
+                                                                        height="18" viewBox="0 0 24 24" fill="none"
+                                                                        stroke="currentColor" stroke-width="2"
+                                                                        stroke-linecap="round" stroke-linejoin="round"
+                                                                        class="block mx-auto">
+                                                                        <path d="M12 20h9"></path>
+                                                                        <path
+                                                                            d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z">
+                                                                        </path>
+                                                                    </svg>
+                                                                </button>
+                                                                <button class="flex-1 btn btn-danger-soft btn-sm w-12"
+                                                                    (click)="deleteRecord(row)">
+                                                                    <svg xmlns="http://www.w3.org/2000/svg" width="18"
+                                                                        height="18" viewBox="0 0 24 24" fill="none"
+                                                                        stroke="currentColor" stroke-width="2"
+                                                                        stroke-linecap="round" stroke-linejoin="round"
+                                                                        class="block mx-auto">
+                                                                        <path d="M3 6h18"></path>
+                                                                        <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6">
+                                                                        </path>
+                                                                        <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2">
+                                                                        </path>
+                                                                        <line x1="10" y1="11" x2="10" y2="17"></line>
+                                                                        <line x1="14" y1="11" x2="14" y2="17"></line>
+                                                                    </svg>
+                                                                </button>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+
+                                                    <!-- Editable Row -->
+                                                    <tr *ngIf="editIndex === i">
+                                                        <td>
+                                                            {{ i + 1 }}
+                                                        </td>
+                                                        <td><input type="text" name="code_{{ i }}" 
+                                                                [ngClass]="{ 'border-danger': !validatecode(buildingsList[i].code) }"
+                                                                [(ngModel)]="buildingsList[i].code"
+                                                                class="form-control" /></td>
+                                                        <td><input type="text" name="name_{{ i }}" 
+                                                                [ngClass]="{ 'border-danger': !isValidData(buildingsList[i].name) }"
+                                                                [(ngModel)]="buildingsList[i].name"
+                                                                class="form-control" /></td>
+                                                        <td>
+                                                            <span *ngIf="buildingsList[i]?.status" (click)="buildingsList[i].status = false" class="cursor-pointer px-2 py-1 rounded-full bg-success text-white mr-1">Active</span>    
+                                                            <span *ngIf="!buildingsList[i]?.status" (click)="buildingsList[i].status = true" class="cursor-pointer px-2 py-1 rounded-full bg-danger text-white mr-1">Block</span>    
+                                                        </td>
+                                                        <td>
+
+                                                            <div class="flex flex-wrap">
+
+                                                                <button
+                                                                    class="flex-1 btn btn-sm btn-outline-danger mr-2"
+                                                                    (click)="cancelEdit()">Cancel</button>
+                                                                <button class="flex-1 btn btn-sm btn-primary"
+                                                                    (click)="saveEdit(buildingsList[i])">Save</button>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </ng-container>
+                                            </ng-container>
+
+                                            <ng-container *ngIf="buildingsList != null && buildingsList.length == 0;">
+                                                <tr>
+                                                    <td colspan="7" class="text-center">
+                                                        <div class="text-center py-5">
+                                                            No Building Records Found
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </ng-container>
+
+                                            <ng-container *ngIf="documents.length > 0">
+                                                <!-- <tr>
+                                                    <td colspan="7">
+                                                        <hr class="my-5">
+                                                    </td>
+                                                </tr> -->
+                                                <tr *ngFor="let row of documents; let i = index">
+                                                    <td></td>
+                                                    <td>
+                                                        <input type="text" name="code_edit{{ i }}" 
+                                                            [ngClass]="{ 'border-danger': !isValidData(row.code) }"
+                                                            [(ngModel)]="row.code" class="form-control" />
+                                                    </td>
+                                                    <td><input type="text" name="name_edit{{ i }}" 
+                                                            [ngClass]="{ 'border-danger': !isValidData(row.name) }"
+                                                            [(ngModel)]="row.name" class="form-control" /></td>
+                                                    <td>
+                                                        <span *ngIf="row?.status" (click)="row.status = false" class="cursor-pointer px-2 py-1 rounded-full bg-success text-white mr-1">Active</span>    
+                                                        <span *ngIf="!row?.status" (click)="row.status = true" class="cursor-pointer px-2 py-1 rounded-full bg-danger text-white mr-1">Block</span>    
+                                                    </td>
+                                                    <td>
+                                                        <div class="flex flex-wrap">
+                                                            <button type="button" (click)="deleteRow(i)"
+                                                                class="flex-1 btn btn-outline-danger btn-sm mr-2">Cancel</button>
+                                                            <button type="button" (click)="addDocument(i)"
+                                                                class="flex-1 btn btn-primary btn-sm">Save</button>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </ng-container>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <hr class="my-5" />
+
+                                <div class="mt-5 text-right">
+                                    <button type="button" (click)="addRow()" class="btn btn-outline-primary">+ New
+                                        Building</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- BEGIN: Pagination -->
+                    <!-- <div class="intro-y col-span-12 flex flex-wrap sm:flex-row sm:flex-nowrap items-center select-none">
+                            <select name="limitPerPageSelect" class="w-20 form-select box mt-3 sm:mt-0">
+                                <option value="5">5</option>
+                                <option value="10">10</option>
+                                <option value="25">25</option>
+                                <option value="35">35</option>
+                                <option value="50">50</option>
+                            </select>
+
+                        </div> -->
+                    <!-- END: Pagination -->
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

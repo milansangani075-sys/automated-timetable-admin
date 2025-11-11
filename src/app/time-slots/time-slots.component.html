@@ -1,0 +1,174 @@
+
+<div class="grid grid-cols-12 gap-6">
+    <div class="col-span-12 2xl:col-span-9">
+        <div class="grid grid-cols-12 gap-6">
+            <!-- BEGIN: General Report -->
+            <div class="col-span-12 mt-8">
+                <div class="intro-y flex items-center h-10">
+                    <h2 class="text-lg font-medium truncate mr-5">
+                        Time slots
+                    </h2>
+                    <!-- <a routerLink="/dashboard" (click)="reloadDashboardData()" class="ml-auto flex items-center text-primary"> 
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="refresh-ccw" data-lucide="refresh-ccw" class="w-4 h-4 mr-2"><path d="M3 2v6h6"></path><path d="M21 12A9 9 0 006 5.3L3 8"></path><path d="M21 22v-6h-6"></path><path d="M3 12a9 9 0 0015 6.7l3-2.7"></path></svg>
+                        Reload Data 
+                    </a> -->
+                </div>
+                <div class="mt-5">
+
+                    <!-- --------------------------------------------------------------- -->
+
+
+
+
+                    <!-- --------------------------------------------------------------- -->
+                </div>
+                <div class="legend mb-5">
+                    <div class="legend-item" *ngFor="let kv of slotColors | keyvalue">
+                        <span class="swatch" [style.backgroundColor]="kv.value" aria-hidden="true"></span>
+                        <span class="label">{{ kv.key }}</span>
+                    </div>
+                </div>
+            </div>
+            <!-- END: General Report -->
+        </div>
+    </div>
+</div>
+
+
+<div class="console-schedular" style="user-select: none;">
+    <div class="schedular-body">
+        <div class="main-schedular">
+
+            <div class="grids">
+                <!-- Grid Header: Time Slots -->
+                <div class="grids-head">
+                    <ng-container *ngFor="let t of timeSlots; let i = index">
+                        <div class="timeslot" *ngIf="i < timeSlots.length - 1">
+                            {{ t }}
+                        </div>
+                    </ng-container>
+                </div>
+
+                <!-- Grid Body -->
+                <div class="grids-body" style="position: relative;">
+
+                    <!-- Slots -->
+                    <ng-container *ngFor="let day of days; let r = index">
+                        <div class="grids-row">
+                            <div *ngFor="let slot of slots[day]; let c = index" class="timeslot"
+                                [id]="day + '-slot-' + c" (click)="createSlotAssignment(day, c, 'Lecture')">
+                                <!-- <div *ngIf="!isSlotOccupied(day, c)"> -->
+                                <div >
+                                    <div>+</div> 
+                                    <!-- <div class="text-xs mt-1">{{day}}</div> -->
+                                </div>
+                            </div>
+                        </div>
+                    </ng-container>
+
+                    <div *ngFor="let assignment of slotAssignments" class="slot-assignment"
+                        [id]="'timeSlots_assignment-' + assignment.id" 
+                        [ngStyle]="{
+                        'background-color': assignment.color,
+                        'left.px': assignment.left,
+                        'top.px': assignment.top,
+                        'width.px': assignment.slotSpan * 52,
+                        'height.px': 77,
+                        'position': 'absolute',
+                        'cursor': 'grab',
+                        'border': '1px white solid'
+                        }">
+
+                        <!-- Delete button -->
+                        <div (click)="deleteSlot(assignment.id)"
+                            style="position: absolute; top: 2px; right: 2px; width: 18px; height: 18px; text-align:center; cursor:pointer; color:white; background:red; border-radius:50%;">
+                            &times;
+                        </div>
+
+                        <!-- Dropdown icon -->
+                        <div style="position: absolute; top: -4px; left: 2px;z-index: 999;" class="px-2">
+                            <span (click)="toggleDropdown(assignment)" class="text-lg"
+                                style="cursor:pointer; font-weight:bold; color:white;">&#8230;</span>
+                        
+                            <!-- Dropdown menu -->
+                            <ul *ngIf="assignment.showMenu" class="text-slate-500"
+                                style="position:absolute; left:0; top:30px; background:white; border:1px solid #000; list-style:none; padding:0; margin:0; z-index:200;">
+                                <li class="flex" style="padding:4px 8px; cursor:pointer;" (click)="assignment.isOfficial = !assignment.isOfficial">
+                                    <span class="mr-2">Official</span>
+                                    <svg *ngIf="assignment.isOfficial" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 32 32" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="user-check" data-lucide="user-check"
+                                        class="lucide lucide-user-check block mr-1">
+                                        <path xmlns="http://www.w3.org/2000/svg" class="cls-1" d="M12.16,28a3,3,0,0,1-2.35-1.13L3.22,18.62a1,1,0,0,1,1.56-1.24l6.59,8.24A1,1,0,0,0,13,25.56L27.17,4.44a1,1,0,1,1,1.66,1.12L14.67,26.67A3,3,0,0,1,12.29,28Z"/>
+                                    </svg>
+                                </li>
+                                <li class="flex" style="padding:4px 8px; cursor:pointer;" (click)="changeAssignmentType(assignment.id, 'Lecture')">
+                                    <span class="mr-2">Lecture</span>
+                                    <svg *ngIf="assignment.slot_type == 'Lecture'" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 32 32" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="user-check" data-lucide="user-check"
+                                        class="lucide lucide-user-check block mr-1">
+                                        <path xmlns="http://www.w3.org/2000/svg" class="cls-1" d="M12.16,28a3,3,0,0,1-2.35-1.13L3.22,18.62a1,1,0,0,1,1.56-1.24l6.59,8.24A1,1,0,0,0,13,25.56L27.17,4.44a1,1,0,1,1,1.66,1.12L14.67,26.67A3,3,0,0,1,12.29,28Z"/>
+                                    </svg>
+                                    
+                                </li>
+                                <li class="flex" style="padding:4px 8px; cursor:pointer;" (click)="changeAssignmentType(assignment.id, 'Active')">
+                                    <span class="mr-2">Active</span>
+                                    <svg *ngIf="assignment.slot_type == 'Active'" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 32 32" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="user-check" data-lucide="user-check"
+                                        class="lucide lucide-user-check block mr-1">
+                                        <path xmlns="http://www.w3.org/2000/svg" class="cls-1" d="M12.16,28a3,3,0,0,1-2.35-1.13L3.22,18.62a1,1,0,0,1,1.56-1.24l6.59,8.24A1,1,0,0,0,13,25.56L27.17,4.44a1,1,0,1,1,1.66,1.12L14.67,26.67A3,3,0,0,1,12.29,28Z"/>
+                                    </svg>
+                                    
+                                </li>
+                                <li class="flex" style="padding:4px 8px; cursor:pointer;" (click)="changeAssignmentType(assignment.id, 'Block')">
+                                    <span class="mr-2">Block</span>
+                                    <svg *ngIf="assignment.slot_type == 'Block'" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 32 32" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="user-check" data-lucide="user-check"
+                                        class="lucide lucide-user-check block mr-1">
+                                        <path xmlns="http://www.w3.org/2000/svg" class="cls-1" d="M12.16,28a3,3,0,0,1-2.35-1.13L3.22,18.62a1,1,0,0,1,1.56-1.24l6.59,8.24A1,1,0,0,0,13,25.56L27.17,4.44a1,1,0,1,1,1.66,1.12L14.67,26.67A3,3,0,0,1,12.29,28Z"/>
+                                    </svg>
+                                    
+                                </li>
+                                <li class="flex" style="padding:4px 8px; cursor:pointer;" (click)="changeAssignmentType(assignment.id, 'Maintenance')">
+                                    <span class="mr-2">Maintenance</span>
+                                    <svg *ngIf="assignment.slot_type == 'Maintenance'" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 32 32" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="user-check" data-lucide="user-check"
+                                        class="lucide lucide-user-check block mr-1">
+                                        <path xmlns="http://www.w3.org/2000/svg" class="cls-1" d="M12.16,28a3,3,0,0,1-2.35-1.13L3.22,18.62a1,1,0,0,1,1.56-1.24l6.59,8.24A1,1,0,0,0,13,25.56L27.17,4.44a1,1,0,1,1,1.66,1.12L14.67,26.67A3,3,0,0,1,12.29,28Z"/>
+                                    </svg>
+                                    
+                                </li>
+                                <li class="flex" style="padding:4px 8px; cursor:pointer;" (click)="changeAssignmentType(assignment.id, 'Break')">
+                                    <span class="mr-2">Break</span>
+                                    <svg *ngIf="assignment.slot_type == 'Break'" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 32 32" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="user-check" data-lucide="user-check"
+                                        class="lucide lucide-user-check block mr-1">
+                                        <path xmlns="http://www.w3.org/2000/svg" class="cls-1" d="M12.16,28a3,3,0,0,1-2.35-1.13L3.22,18.62a1,1,0,0,1,1.56-1.24l6.59,8.24A1,1,0,0,0,13,25.56L27.17,4.44a1,1,0,1,1,1.66,1.12L14.67,26.67A3,3,0,0,1,12.29,28Z"/>
+                                    </svg>
+                                    
+                                </li>
+                                <li class="flex" style="padding:4px 8px; cursor:pointer;" (click)="changeAssignmentType(assignment.id, 'Interval')">
+                                    <span class="mr-2">Interval</span>
+                                    <svg *ngIf="assignment.slot_type == 'Interval'" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 32 32" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="user-check" data-lucide="user-check"
+                                        class="lucide lucide-user-check block mr-1">
+                                        <path xmlns="http://www.w3.org/2000/svg" class="cls-1" d="M12.16,28a3,3,0,0,1-2.35-1.13L3.22,18.62a1,1,0,0,1,1.56-1.24l6.59,8.24A1,1,0,0,0,13,25.56L27.17,4.44a1,1,0,1,1,1.66,1.12L14.67,26.67A3,3,0,0,1,12.29,28Z"/>
+                                    </svg>
+                                    
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Assignment info -->
+                        <div style="margin-top:25px;" class="px-2 py-1">
+                            <div>{{assignment.day}}</div>
+                            <div class="text-xs">{{assignment.startTime}} - {{assignment.endTime}}</div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

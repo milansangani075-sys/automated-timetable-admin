@@ -1,0 +1,32 @@
+.toastify .progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    /* Set left to 0 */
+    height: 3px;
+    width: 100%;
+}
+
+.toastify .progress:before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    /* Set left to 0 */
+    height: 100%;
+    width: 100%;
+    /* background-color: #2770ff; */
+}
+
+/* .progress.active:before {
+    animation: progress 5s linear forwards;
+  }
+  
+  @keyframes progress {
+    0% {
+      width: 100%;
+    }
+    100% {
+      width: 0%;
+    }
+  } */

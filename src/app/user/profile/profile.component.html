@@ -1,0 +1,352 @@
+<!-- BEGIN: Content -->
+<div class="content content--top-nav">
+    <div class="col-span-12 mt-6">
+        
+        <div class="intro-y flex items-center h-3">
+            <div class="intro-x flex items-center">
+                <button routerLink="/clients" class="w-8 h-8 p-1 rounded-full btn btn-primary zoom-in">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide block mx-auto"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                </button>
+                <div class="font-medium text-base ml-3">Profile</div>
+            </div>
+            <!-- <a class="ml-auto flex items-center text-primary">
+                <i class="fa-solid fa-arrows-rotate"></i> &nbsp; Reload Data
+            </a> -->
+        </div>
+
+        <div class="grid grid-cols-12 gap-6">
+            <!-- BEGIN: Profile Menu -->
+            <div class="col-span-12 lg:col-span-4 2xl:col-span-3 flex lg:block flex-col-reverse">
+                <div class="intro-y box mt-5">
+                    <div class="relative flex items-center p-5">
+                        <div class="w-12 h-12 image-fit">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full block mx-auto">
+                                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </div>
+                        <div class="ml-4 mr-auto">
+                            <div class="font-medium text-base">{{user.name}}</div>
+                            <div class="text-slate-500">{{user.email}}</div>
+                        </div>
+                        <!-- <div class="dropdown">
+                            <a class="dropdown-toggle w-5 h-5 block" href="javascript:;" aria-expanded="false" data-tw-toggle="dropdown"> <i data-lucide="more-horizontal" class="w-5 h-5 text-slate-500"></i> </a>
+                            <div class="dropdown-menu w-56">
+                                <ul class="dropdown-content">
+                                    <li>
+                                        <h6 class="dropdown-header">
+                                            Export Options
+                                        </h6>
+                                    </li>
+                                    <li>
+                                        <hr class="dropdown-divider">
+                                    </li>
+                                    <li>
+                                        <a href="" class="dropdown-item"> <i data-lucide="activity" class="w-4 h-4 mr-2"></i> English </a>
+                                    </li>
+                                    <li>
+                                        <a href="" class="dropdown-item">
+                                            <i data-lucide="box" class="w-4 h-4 mr-2"></i> Indonesia 
+                                            <div class="text-xs text-white px-1 rounded-full bg-danger ml-auto">10</div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="" class="dropdown-item"> <i data-lucide="layout" class="w-4 h-4 mr-2"></i> English </a>
+                                    </li>
+                                    <li>
+                                        <a href="" class="dropdown-item"> <i data-lucide="sidebar" class="w-4 h-4 mr-2"></i> Indonesia </a>
+                                    </li>
+                                    <li>
+                                        <hr class="dropdown-divider">
+                                    </li>
+                                    <li>
+                                        <div class="flex p-1">
+                                            <button type="button" class="btn btn-primary py-1 px-2">Settings</button>
+                                            <button type="button" class="btn btn-secondary py-1 px-2 ml-auto">View Profile</button>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div> -->
+                    </div>
+                    <div class="p-5 border-t border-slate-200/60 dark:border-darkmode-400">
+                        <a class="flex items-center text-primary font-medium" > <i class="fa fa-user-circle w-4 h-4 mr-2"></i> Personal Information </a>
+                    </div>
+                    <div class="p-5 border-t border-slate-200/60 dark:border-darkmode-400">
+                        <a class="flex items-center cursor-pointer" routerLink="/"> <i class="fa fa-users w-4 h-4 mr-2"></i> Dashboard </a>
+                        <a class="flex items-center cursor-pointer mt-5" routerLink="/study-programs"> <i class="fa fa-info-circle w-4 h-4 mr-2"></i> Study Program </a>
+                        <a class="flex items-center cursor-pointer mt-5" routerLink="/rules-policy"> <i class="fa fa-info-circle w-4 h-4 mr-2"></i> Rules & Policy </a>
+                        <a class="flex items-center cursor-pointer mt-5" routerLink="/timetable/time-slots"> <i class="fa fa-info-circle w-4 h-4 mr-2"></i> Time slots </a>
+                        <a class="flex items-center cursor-pointer mt-5" routerLink="/generate-timetable"> <i class="fa fa-info-circle w-4 h-4 mr-2"></i> Generate Timetable </a>
+                    </div>
+                    <div class="p-5 border-t border-slate-200/60 dark:border-darkmode-400">
+                        <button (click)="logout()" type="button" class="btn btn-primary w-full py-1 px-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-3">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                <polyline points="16 17 21 12 16 7"></polyline>
+                                <line x1="21" y1="12" x2="9" y2="12"></line>
+                            </svg>
+                            Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- END: Profile Menu -->
+
+            
+            <div class="col-span-12 lg:col-span-8 2xl:col-span-9">
+                <!-- BEGIN: Display Information -->
+                <!-- <div class="intro-y box lg:mt-5">
+                    <div class="flex items-center p-5 border-b border-slate-200/60 dark:border-darkmode-400">
+                        <h2 class="font-medium text-base mr-auto">
+                            Display Information
+                        </h2>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex flex-col-reverse xl:flex-row flex-col">
+                            <div class="flex-1 mt-6 xl:mt-0">
+                                <div class="grid grid-cols-12 gap-x-5">
+                                    <div class="col-span-12 2xl:col-span-6">
+                                        <div>
+                                            <label for="update-profile-form-1" class="form-label">Display Name</label>
+                                            <input id="update-profile-form-1" type="text" class="form-control" placeholder="Input text" value="Robert De Niro" disabled>
+                                        </div>
+                                        <div class="mt-3">
+                                            <label for="update-profile-form-2" class="form-label">Nearest MRT Station</label>
+                                            <select id="update-profile-form-2" data-search="true" class="tom-select w-full">
+                                                <option value="1">Admiralty</option>
+                                                <option value="2">Aljunied</option>
+                                                <option value="3">Ang Mo Kio</option>
+                                                <option value="4">Bartley</option>
+                                                <option value="5">Beauty World</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-span-12 2xl:col-span-6">
+                                        <div class="mt-3 2xl:mt-0">
+                                            <label for="update-profile-form-3" class="form-label">Postal Code</label>
+                                            <select id="update-profile-form-3" data-search="true" class="tom-select w-full">
+                                                <option value="1">018906 - 1 STRAITS BOULEVARD SINGA...</option>
+                                                <option value="2">018910 - 5A MARINA GARDENS DRIVE...</option>
+                                                <option value="3">018915 - 100A CENTRAL BOULEVARD...</option>
+                                                <option value="4">018925 - 21 PARK STREET MARINA...</option>
+                                                <option value="5">018926 - 23 PARK STREET MARINA...</option>
+                                            </select>
+                                        </div>
+                                        <div class="mt-3">
+                                            <label for="update-profile-form-4" class="form-label">Phone Number</label>
+                                            <input id="update-profile-form-4" type="text" class="form-control" placeholder="Input text" value="65570828">
+                                        </div>
+                                    </div>
+                                    <div class="col-span-12">
+                                        <div class="mt-3">
+                                            <label for="update-profile-form-5" class="form-label">Address</label>
+                                            <textarea id="update-profile-form-5" class="form-control" placeholder="Adress">10 Anson Road, International Plaza, #10-11, 079903 Singapore, Singapore</textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn-primary w-20 mt-3">Save</button>
+                            </div>
+                            <div class="w-52 mx-auto xl:mr-0 xl:ml-6">
+                                <div class="border-2 border-dashed shadow-sm border-slate-200/60 dark:border-darkmode-400 rounded-md p-5">
+                                    <div class="h-40 relative image-fit cursor-pointer zoom-in mx-auto">
+                                        <img class="rounded-md" alt="GstWise - do your compliance in less than a minute." src="/assets/images/profile-14.jpg">
+                                        <div title="Remove this profile photo?" class="tooltip w-5 h-5 flex items-center justify-center absolute rounded-full text-white bg-danger right-0 top-0 -mr-2 -mt-2"> <i data-lucide="x" class="w-4 h-4"></i> </div>
+                                    </div>
+                                    <div class="mx-auto cursor-pointer relative mt-5">
+                                        <button type="button" class="btn btn-primary w-full">Change Photo</button>
+                                        <input type="file" class="w-full h-full top-0 left-0 absolute opacity-0">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+                <!-- END: Display Information -->
+
+                
+                <!-- BEGIN: Personal Information -->
+                <div class="intro-y box mt-5">
+                    <div class="flex items-center p-5 border-b border-slate-200/60 dark:border-darkmode-400">
+                        <h2 class="font-medium text-base mr-auto">
+                            Personal Information
+                        </h2>
+                    </div>
+                    <div class="p-5">
+                        <div *ngIf="hasError" class="alert alert-warning flex items-center mb-2 show" role="alert" style="display: flex;"> 
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="stroke-1.5 block mr-2">
+                                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                                <line x1="12" y1="9" x2="12" y2="13"></line>
+                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                            </svg>
+
+                            {{hasErrorCondition}}</div>
+
+                        <form #updateProfile="ngForm" (ngSubmit)="_updateProfile(updateProfile, 'editName')">
+
+                            <div class="grid grid-cols-12 gap-x-5">
+                                <div class="col-span-12 xl:col-span-12">
+                                    <div>
+                                        <label for="update-profile-form-6" class="form-label">Email</label>
+                                        <input id="update-profile-form-6" type="text" class="form-control" placeholder="Email ID" value={{user?.user?.email}} disabled>
+                                    </div>
+                                    <div class="mt-3">
+                                        <label for="update-profile-form-7" class="form-label">Name</label>
+                                        <input id="update-profile-form-7" name="name" #name="ngModel" [ngModel]="user?.user?.name" required [ngClass]="{'border-danger' : name.touched && name.invalid}" type="text" class="form-control" placeholder="Name">
+                                        <div class="text-danger mt-2" *ngIf="name.touched && name.invalid">Email is required</div>
+                                    </div>
+
+                                    <!-- <select class="intro-x login__input form-control py-3 px-4 block mt-4" name="department" #course="ngModel" [ngModel]="user?.professor?.department_id" required [ngClass]="{'border-danger' : name.touched && name.invalid}">
+                                        <option value="" disabled>-- Select Course --</option>
+                                        <option *ngFor="let dt of departmentsList" [value]="dt.id">{{ dt.name }}</option>
+                                    </select> -->
+                                    <!-- <div class="text-danger mt-2" *ngIf="course.touched && course.invalid">Select course</div> -->
+                                    
+                                    
+                                    <!-- <div class="mt-3">
+                                        <label for="update-profile-form-8" class="form-label">ID Type</label>
+                                        <select id="update-profile-form-8" class="form-select">
+                                            <option>IC</option>
+                                            <option>FIN</option>
+                                            <option>Passport</option>
+                                        </select>
+                                    </div>
+                                    <div class="mt-3">
+                                        <label for="update-profile-form-9" class="form-label">ID Number</label>
+                                        <input id="update-profile-form-9" type="text" class="form-control" placeholder="Input text" value="357821204950001">
+                                    </div> -->
+                                </div>
+
+                            </div>
+                            <div class="flex justify-end mt-4">
+                                <button type="submit" class="btn btn-primary w-20 mr-auto">Save</button>
+                                <!-- <a href="" class="text-danger flex items-center"> <i data-lucide="trash-2" class="w-4 h-4 mr-1"></i> Delete Account </a> -->
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <!-- END: Personal Information -->
+                
+                <!-- BEGIN: Personal Information -->
+                <div class="intro-y box mt-5">
+                    <div class="flex items-center p-5 border-b border-slate-200/60 dark:border-darkmode-400">
+                        <h2 class="font-medium text-base mr-auto">
+                            Change Password
+                        </h2>
+                    </div>
+                    <div class="p-5">
+                        <div *ngIf="hasError" class="alert alert-warning flex items-center mb-2 show" role="alert" style="display: flex;"> 
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="stroke-1.5 block mr-2">
+                                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                                <line x1="12" y1="9" x2="12" y2="13"></line>
+                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                            </svg>
+
+                            {{hasErrorCondition}}
+                        </div>
+
+                        <form #updatePassword="ngForm" (ngSubmit)="_updateProfile(updatePassword, 'editPassword')">
+
+                            <div class="grid grid-cols-12 gap-x-5">
+
+                                <div class="col-span-12 xl:col-span-12">
+
+                                    <div>
+                                        <label for="update-profile-form-7" class="form-label">Current Password</label>
+                                        <input id="update-profile-form-7" [type]="'password'" name="currentPassword" #currentPassword="ngModel" ngModel required [ngClass]="{'border-danger' : newPassword.touched && newPassword.invalid}" type="text" class="form-control" placeholder="Current Password" value={{user.name}}>
+                                        <!-- <div class="text-danger mt-2" *ngIf="currentPassword.touched && currentPassword.invalid"></div> -->
+                                    </div>
+
+                                    <div class="mt-3">
+                                        <label for="update-profile-form-7" class="form-label">New Password</label>
+                                        <input id="update-profile-form-7" [type]="'password'" name="newPassword" #newPassword="ngModel" ngModel required [ngClass]="{'border-danger' : newPassword.touched && newPassword.invalid}" type="text" class="form-control" placeholder="New Password" value={{user.name}}>
+                                        <!-- <div class="text-danger mt-2" *ngIf="newPassword.touched && newPassword.invalid"></div> -->
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="flex justify-end mt-4">
+                                <button type="submit" class="btn btn-primary w-20 mr-auto">Save</button>
+                                <!-- <a href="" class="text-danger flex items-center"> <i data-lucide="trash-2" class="w-4 h-4 mr-1"></i> Delete Account </a> -->
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <!-- END: Personal Information -->
+
+
+            </div>
+        </div>
+
+    </div>
+</div>
+<!-- END: Content -->
+
+
+
+
+<!-- <div class="grid grid-cols-12 gap-6">
+    <div class="col-span-12 2xl:col-span-9">
+        <div class="grid grid-cols-12 gap-6">
+            <div class="col-span-12 mt-8">
+                <div class="intro-y flex items-center h-10">
+                    <h2 class="text-lg font-medium truncate mr-5">
+                        Profile
+                    </h2>
+                </div>
+                <div class="">
+
+
+                    <div *ngIf="hasError" class="alert alert-warning flex items-center mb-2 show" role="alert" style="display: flex;"> 
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="stroke-1.5 block mr-2">
+                            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                            <line x1="12" y1="9" x2="12" y2="13"></line>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                
+                        {{hasErrorCondition}}
+                    </div>
+
+                    <form #signUp="ngForm" (ngSubmit)="_doSignup(signUp)">
+
+                        <div class="intro-x mt-2 text-slate-400 dark:text-slate-400 xl:hidden text-center">A few more clicks to sign in to your account. Manage all your e-commerce accounts in one place</div>
+                        <div class="intro-x mt-8">
+                            
+                            <input type="text" name="name" #name="ngModel" [(ngModel)]="user.name" required [ngClass]="{'border-danger' : name.touched && name.invalid}" class="intro-x login__input form-control py-3 px-4 block" placeholder="First Name">
+                            <div class="text-danger mt-2" *ngIf="name.touched && name.invalid">Name is required</div>
+                
+                            <input type="text" name="email" #email="ngModel" [(ngModel)]="user.email" required disabled [ngClass]="{'border-danger' : email.touched && email.invalid}" class="intro-x login__input form-control py-3 px-4 block mt-4" placeholder="Email">
+                            
+                            <select class="intro-x login__input form-control py-3 px-4 block mt-4" name="course" #course="ngModel" [(ngModel)]="user.course">
+                                <option value="" selected disabled>-- Select Course --</option>
+                                <option *ngFor="let dt of courseList" [value]="dt">{{ dt }}</option>
+                            </select>
+                            <div class="text-danger mt-2" *ngIf="course.touched && course.invalid">Select course</div>
+                            
+                            <div class="relative">
+                                <input [type]="isPWDShow ? 'text' :  'password'" name="password" #password="ngModel" ngModel required [ngClass]="{'border-danger' : password.touched && password.invalid}" class="login__input form-control py-3 px-4 block mt-4 pr-10" placeholder="Password">
+                                <i class="w-4 h-4 absolute my-auto inset-y-0 mr-4 right-0 select-none text-slate-500" (click)="isPWDShow = !isPWDShow">
+                                    <svg *ngIf="!isPWDShow" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="stroke-1.5 block my-auto"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                    <svg *ngIf="isPWDShow" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="stroke-1.5 block my-auto"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg>
+                                </i> 
+                                <div class="text-danger mt-2" *ngIf="password.touched && password.invalid">Password is required</div>
+                            </div>
+                            
+                        </div>
+
+                        <div class="intro-x mt-5 xl:mt-8 text-center xl:text-left">
+                            <button type="submit" class="btn btn-primary py-3 px-4 w-full xl:w-32 xl:mr-3 align-top">Save <i class="fa fa-spinner fa-spin ml-2" *ngIf="isLoad"></i></button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+ -->

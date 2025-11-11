@@ -1,0 +1,239 @@
+
+
+<div class="intro-y box col-span-12 mt-8 mb-6">
+    <div class="flex items-center px-5 py-3 border-b border-slate-200/60 dark:border-darkmode-400">
+        <h2 class="font-medium text-base mr-auto">
+            General Report
+        </h2>
+        <a (click)="generateTimetable()" class="ml-auto flex items-center text-primary" style="cursor: pointer;"> 
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="refresh-ccw" data-lucide="refresh-ccw" class="w-4 h-4 mr-2"><path d="M3 2v6h6"></path><path d="M21 12A9 9 0 006 5.3L3 8"></path><path d="M21 22v-6h-6"></path><path d="M3 12a9 9 0 0015 6.7l3-2.7"></path></svg>
+            Regenerate Timetable 
+        </a>
+    </div>
+    <div *ngIf="timetableStatus != '' && timetableStatus != 'completed'" id="new-products" class="tiny-slider py-5">
+        <div class="px-5">
+            <div *ngFor="let conflict of finalTimeTableData.conflicts" class="flex flex-col lg:flex-row items-center pb-5 border-b border-slate-200/60">
+                <div class="flex-1 flex flex-col sm:flex-row items-center pr-5 lg:border-r border-slate-200/60 dark:border-darkmode-400">
+                    <div class="mr-auto text-center sm:text-left mt-3 sm:mt-0">
+                        <a class="font-medium text-lg">{{conflict.reason}}</a> 
+                        <!-- <div class="text-slate-500 mt-1 sm:mt-0">It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem </div> -->
+                    </div>
+                </div>
+                <div class="w-full lg:w-auto mt-6 lg:mt-0 pt-4 lg:pt-0 flex-1 flex items-center justify-center px-5 border-t lg:border-t-0 border-slate-200/60 dark:border-darkmode-400">
+                    <div class="text-center rounded-md w-32 py-3">
+                        <div class="font-medium text-primary text-xl">{{conflict.details.professors_loaded}}</div>
+                        <div class="text-slate-500">Professors</div>
+                    </div>
+                    <div class="text-center rounded-md w-32 py-3">
+                        <div class="font-medium text-primary text-xl">{{conflict.details.programs_loaded}}</div>
+                        <div class="text-slate-500">StudyPrograms</div>
+                    </div>
+                    <div class="text-center rounded-md w-32 py-3">
+                        <div class="font-medium text-primary text-xl">{{conflict.details.rooms_loaded}}</div>
+                        <div class="text-slate-500">Rooms</div>
+                    </div>
+                    <div class="text-center rounded-md w-32 py-3">
+                        <div class="font-medium text-primary text-xl">{{conflict.details.slots_loaded}}</div>
+                        <div class="text-slate-500">TimeSlots</div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center dark:border-darkmode-400">
+                <div class="w-full sm:w-auto flex justify-center sm:justify-start items-center border-b sm:border-b-0 border-slate-200/60 dark:border-darkmode-400 pb-5 sm:pb-0">
+                    <div class="px-3 py-2 text-primary bg-primary/10 dark:bg-darkmode-400 dark:text-slate-300 rounded font-medium mr-3">{{finalTimeTableData.status}}</div>
+                    <div class="text-slate-500">{{finalTimeTableData.timestamp | date: 'medium'}}</div>
+                </div>
+                <!-- <div class="flex sm:ml-auto mt-5 sm:mt-0">
+                    <button class="btn btn-secondary w-20 ml-auto">Preview</button>
+                    <button class="btn btn-secondary w-20 ml-2">Details</button>
+                </div> -->
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="console-schedular" style="user-select: none;">
+    <div class="schedular-body">
+        <div class="main-schedular">
+
+            <div class="grids">
+                <!-- Grid Header: Time Slots -->
+                <div class="grids-head">
+                    <ng-container *ngFor="let t of timeSlots; let i = index">
+                        <div class="timeslot" *ngIf="i < timeSlots.length - 1">
+                            {{ t }}
+                        </div>
+                    </ng-container>
+                </div>
+
+                <!-- Grid Body -->
+                <div class="grids-body" style="position: relative;">
+
+                    <!-- Slots -->
+                    <ng-container *ngFor="let day of days; let r = index">
+                        <div class="grids-row">
+                            <!-- <div class="timeslot cursor-disabled">
+                                <div>
+                                    <div class="text-primary text-sm">{{day}}</div> 
+                                </div>
+                            </div> -->
+                            <div *ngFor="let slot of slots[day]; let c = index" class="timeslot"
+                                [id]="day + '-slot-' + c" >
+                                <!-- <div *ngIf="!isSlotOccupied(day, c)"> -->
+                                <div>
+                                    <div>⍉</div> 
+                                    <!-- <div class="text-xs mt-1">{{day}}</div> -->
+                                </div>
+                            </div>
+                        </div>
+                    </ng-container>
+
+                    <ng-container *ngFor="let assignment of slotAssignments">
+                        <div class="slot-assignment" (click)="viewDetailsOfSlot(assignment)"
+                        [id]="'assignment-' + assignment.id" [ngStyle]="{
+                            'background-color': assignment.color,
+                            'left.px': assignment.left,
+                            'top.px': assignment.top,
+                            'width.px': assignment.slotSpan * 52,
+                            'height.px': 77,
+                            'position': 'absolute',
+                            'cursor': 'grab',
+                            'border': '1px white solid',
+                            'opacity': (assignment.assignedSchedule.length > 0) ? 1 : 0.7
+                            }">
+    
+                            <!-- Delete button -->
+                            <div *ngIf="assignment.assignedSchedule.length > 0"
+                                style="position: absolute; top: 2px; right: 2px; width: 18px; height: 18px; text-align:center; cursor:pointer; color:white;">
+                                <!-- <svg  xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 32 32" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" icon-name="user-check" data-lucide="user-check"
+                                    class="lucide lucide-user-check block mr-1">
+                                    <path xmlns="http://www.w3.org/2000/svg" class="cls-1" d="M12.16,28a3,3,0,0,1-2.35-1.13L3.22,18.62a1,1,0,0,1,1.56-1.24l6.59,8.24A1,1,0,0,0,13,25.56L27.17,4.44a1,1,0,1,1,1.66,1.12L14.67,26.67A3,3,0,0,1,12.29,28Z"/>
+                                </svg> -->
+                                {{assignment.assignedSchedule.length}}
+                            </div>
+    
+                            <!-- Assignment info -->
+                            <div *ngIf="assignment.slot_type == 'Lecture'" class="px-2 py-1">
+                                <div class="text-xs">{{assignment.day}}</div>
+                                <div>{{assignment.slot_type}}</div>
+                                <div>{{assignment.startTime}} - {{assignment.endTime}}</div>
+                            </div>
+                            <div *ngIf="assignment.slot_type != 'Lecture'" class="px-2 py-1">
+                                <!-- <div class="text-xs">{{assignment.day}}</div> -->
+                                <div>{{assignment.slot_type}}</div>
+                                <!-- <div>{{assignment.startTime}} - {{assignment.endTime}}</div> -->
+                            </div>
+    
+                        </div>
+                    </ng-container>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+ 
+<!-- BEGIN: Modal Content -->
+<div id="timetable-slot-details-modal" class="modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <!-- BEGIN: Modal Header -->
+            <div class="modal-header">
+                <h2 class="font-medium text-base mr-auto">
+                    Slot Details
+                </h2>
+                <div class="ml-auto text-right">
+                    <div class="" id="showModelTimeSlotDetails" data-tw-toggle="modal" data-tw-target="#timetable-slot-details-modal"></div>
+                    <a data-tw-dismiss="modal" id="closeModelTimeSlotDetails"> 
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-400 cursor-pointer block mx-auto">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                        <!-- <i class="fa fa-times text-2xl w-8 h-8 text-slate-400 cursor-pointer"></i>  -->
+                    </a>
+                </div>
+            </div>
+            <!-- END: Modal Header -->
+            <div class="modal-body p-0" *ngIf="selectedTimeTableSlot">
+                <div class="py-3 mb-3" *ngIf="selectedTimeTableSlot.assignedSchedule?.length > 0">
+                  
+                  <!-- Loop through each assigned schedule -->
+                  <div *ngFor="let assigned of selectedTimeTableSlot.assignedSchedule" class="box zoom-in p-2 flex items-center mb-4">
+              
+                    <!-- Slot Type and Tag -->
+                    <div class="flex-none overflow-hidden bg-slate-100 p-2">
+                      <div class="text-success">
+                        {{ selectedTimeTableSlot.slot_type }}
+                      </div>
+                      <span class="text-xs px-1 bg-slate-100 text-slate-500" *ngIf="selectedTimeTableSlot.isOfficial">
+                        Official
+                      </span>                        
+                    </div>
+              
+                    <!-- Course & Timing Info -->
+                    <div class="ml-4 mr-auto">
+                      <div class="font-medium">{{ assigned.study_program.name }}</div>
+                      <div class="font-medium">Professor: {{ assigned.professor.name }}</div>
+                      <div class="text-slate-500">{{ selectedTimeTableSlot.day }}</div>
+                      <div class="mt-0.5">
+                        <span class="text-md text-primary">
+                          {{ selectedTimeTableSlot.startTime }} - {{ selectedTimeTableSlot.endTime }}
+                        </span>
+                      </div>
+                    </div>
+              
+                    <!-- Room Info -->
+                    <div class="text-center px-2">
+                      <div>Room</div>
+                      <div class="text-primary">{{ assigned.room.name }}</div>
+                    </div>
+              
+                  </div>
+              
+                </div>
+              
+                <!-- Fallback if no assigned schedules -->
+                <div class="px-5 py-3 text-center text-slate-500" *ngIf="selectedTimeTableSlot.assignedSchedule?.length === 0">
+                  No assignments found for this slot.
+                </div>
+              
+                <!-- OK Button -->
+                <div class="px-5 pb-8 text-center">
+                  <button type="button" data-tw-dismiss="modal" class="btn btn-primary w-24 mr-1">OK</button>
+                </div>
+              </div>
+            <!-- <div class="modal-body p-0" *ngIf="selectedTimeTableSlot">
+                <div class="px-5 py-3 mb-3 flex items-center" >
+                    <div class="flex-none overflow-hidden bg-slate-100 p-2">
+                        <div class="text-success">
+                            {{selectedTimeTableSlot.slot_type}}
+                        </div>
+                        <span class="text-xs px-1 bg-slate-100 text-slate-500" *ngIf="selectedTimeTableSlot.isOfficial">
+                            Official
+                        </span>                        
+                    </div>
+                    <div class="ml-4 mr-auto">
+                        <div class="font-medium">{{selectedTimeTableSlot.assignedSchedule.course}}</div>
+                        <div class="text-slate-500">{{selectedTimeTableSlot.day}}</div>
+                        <div class=" mt-0.5">
+                            <span class="text-md text-primary">{{selectedTimeTableSlot.startTime}} - {{selectedTimeTableSlot.endTime}}</span>
+                        </div>
+
+                    </div>
+                    <div class="text-center px-2">
+                        <div>Room</div>
+                        <div class="text-primary">{{selectedTimeTableSlot.assignedSchedule.room}}</div>
+                    </div>
+                </div>
+                <div class="px-5 pb-8 text-center">
+                    <button type="button" data-tw-dismiss="modal" class="btn btn-primary w-24 mr-1">OK</button>
+                </div>
+            </div> -->
+        </div>
+    </div>
+</div>
+<!-- END: Modal Content -->

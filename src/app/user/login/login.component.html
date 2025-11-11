@@ -1,0 +1,153 @@
+<div class="login">
+    <div class="container sm:px-10">
+        <div class="block xl:grid grid-cols-2 gap-4">
+            <!-- BEGIN: Login Info -->
+            <div class="hidden xl:flex flex-col min-h-screen">
+                <a time-slots="/" class="-intro-x flex items-center pt-5">
+                    <img alt="" class="logo__image w-8" src="/assets/images/logo.svg" style="width: 10rem;">
+                    <!-- <sup class="text-white">beta</sup> -->
+                </a>
+                <div class="my-auto">
+                    <img alt="" class="-intro-x w-1/2 -mt-16" src="assets/images/illustration.svg">
+                    <div class="-intro-x text-white font-medium text-4xl leading-tight mt-10">
+                        sign in to your account.
+                    </div>
+                    <!-- <div class="-intro-x mt-5 text-lg text-white text-opacity-70 dark:text-slate-400"></div> -->
+                </div>
+            </div>
+            <!-- END: Login, Forgot-Password Info -->
+
+            <!-- BEGIN: Login Form -->
+            <div class="h-screen xl:h-auto flex py-5 xl:py-0 my-10 xl:my-0">
+                <div class="my-auto mx-auto xl:ml-20 bg-white dark:bg-darkmode-600 xl:bg-transparent px-5 sm:px-8 py-8 xl:p-0 rounded-md shadow-md xl:shadow-none w-full sm:w-3/4 lg:w-2/4 xl:w-auto">
+                    <div *ngIf="hasError" class="alert flex items-center mb-2 show" [ngClass]="hasError == 'SuccessNotify' ? 'alert-success' : 'alert-warning'" role="alert" style="display: flex;"> 
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="stroke-1.5 block mr-2">
+                            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                            <line x1="12" y1="9" x2="12" y2="13"></line>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+
+                        {{hasErrorCondition}}</div>
+
+                    <ng-container *ngIf="!isForgotPassword">
+                        <h2 class="intro-x font-bold text-2xl xl:text-3xl text-center xl:text-left">
+                            Sign In
+                        </h2>
+    
+                        <form #loginForm="ngForm" (ngSubmit)="_doLogin(loginForm)" accept-charset="UTF-8">
+    
+                            <!-- <div class="intro-x mt-2 text-slate-400 xl:hidden text-center">A few more clicks to sign in to your account. Manage all your e-commerce accounts in one place</div> -->
+                            <div class="intro-x mt-8">
+                                <input type="text" name="email" #email="ngModel" ngModel required [ngClass]="{'border-danger' : email.touched && email.invalid}" class="intro-x login__input form-control py-3 px-4 block" placeholder="Email">
+                                <div class="text-danger mt-2" *ngIf="email.touched && email.invalid">Email is required</div>
+                                
+                                <div class="relative">
+                                    <input [type]="isPWDShow ? 'text' :  'password'" name="password" #password="ngModel" ngModel required [ngClass]="{'border-danger' : password.touched && password.invalid}" class=" login__input form-control py-3 px-4 block mt-4 pr-10" placeholder="Password">
+                                    <i class="w-4 h-4 absolute my-auto inset-y-0 mr-4 right-0 select-none text-slate-500" (click)="isPWDShow = !isPWDShow">
+                                        <svg *ngIf="!isPWDShow" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="stroke-1.5 block my-auto"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                        <svg *ngIf="isPWDShow" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="stroke-1.5 block my-auto"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg>
+                                    </i> 
+                                    <div class="text-danger mt-2" *ngIf="password.touched && password.invalid">Password is required</div>
+                                </div>
+    
+                            </div>
+                            <div class="intro-x flex text-slate-600 dark:text-slate-500 text-xs sm:text-sm mt-4">
+                                <div class="flex items-center mr-auto">
+                                    <input id="remember-me" type="checkbox" checked class="form-check-input border mr-2">
+                                    <label class="cursor-pointer select-none" for="remember-me">Remember me</label>
+                                </div>
+                                <a class="cursor-pointer" (click)="isForgotPassword = true">Forgot Password?</a> 
+                            </div>
+                            <div class="intro-x mt-5 xl:mt-8 text-center xl:text-left">
+                                <button type="submit" class="btn btn-primary py-3 px-4 w-full xl:w-32 xl:mr-3 align-top">Login 
+                                    <svg *ngIf="isLoad" width="16" height="16" viewBox="0 0 57 57" xmlns="http://www.w3.org/2000/svg" class="ml-2">
+                                        <g fill="none" fill-rule="evenodd">
+                                            <g transform="translate(1 1)">
+                                                <circle cx="5" cy="50" r="5" fill="#ffffff">
+                                                    <animate attributeName="cy" begin="0s" dur="2.2s" values="50;5;50;50" calcMode="linear"
+                                                        repeatCount="indefinite"></animate>
+                                                    <animate attributeName="cx" begin="0s" dur="2.2s" values="5;27;49;5" calcMode="linear"
+                                                        repeatCount="indefinite"></animate>
+                                                </circle>
+                                                <circle cx="27" cy="5" r="5" fill="#ffffff">
+                                                    <animate attributeName="cy" begin="0s" dur="2.2s" from="5" to="5" values="5;50;50;5" calcMode="linear"
+                                                        repeatCount="indefinite"></animate>
+                                                    <animate attributeName="cx" begin="0s" dur="2.2s" from="27" to="27" values="27;49;5;27"
+                                                        calcMode="linear" repeatCount="indefinite"></animate>
+                                                </circle>
+                                                <circle cx="49" cy="50" r="5" fill="#ffffff">
+                                                    <animate attributeName="cy" begin="0s" dur="2.2s" values="50;50;5;50" calcMode="linear"
+                                                        repeatCount="indefinite"></animate>
+                                                    <animate attributeName="cx" from="49" to="49" begin="0s" dur="2.2s" values="49;5;27;49"
+                                                        calcMode="linear" repeatCount="indefinite"></animate>
+                                                </circle>
+                                            </g>
+                                        </g>
+                                    </svg>
+                                </button>
+                                <!-- <button routerLink="/register" class="btn btn-outline-secondary py-3 px-4 w-full xl:w-32 mt-3 xl:mt-0 align-top">Register</button> -->
+                            </div>
+                            <div class="intro-x mt-10 xl:mt-24 text-slate-600 dark:text-slate-500 text-center xl:text-left"> By sign-in up, you agree to our <a class="text-primary dark:text-slate-200" href="">Terms and Conditions</a> & <a class="text-primary dark:text-slate-200" href="">Privacy Policy</a> </div>
+                        </form>
+                    </ng-container>
+
+                    <ng-container *ngIf="isForgotPassword">
+                        <h2 class="intro-x font-bold text-2xl xl:text-3xl text-center xl:text-left">
+                            Forgot Password
+                        </h2>
+    
+                        <form #forgotPasswordForm="ngForm" (ngSubmit)="_forgotPassword(forgotPasswordForm)" accept-charset="UTF-8">
+    
+                            <!-- <div class="intro-x mt-2 text-slate-400 xl:hidden text-center">A few more clicks to sign in to your account. Manage all your e-commerce accounts in one place</div> -->
+                            <div class="intro-x mt-8">
+                                <input type="text" name="email" #email="ngModel" ngModel required [ngClass]="{'border-danger' : email.touched && email.invalid}" class="intro-x login__input form-control py-3 px-4 block" placeholder="Email">
+                                <div class="text-danger mt-2" *ngIf="email.touched && email.invalid">Email is required</div>
+    
+                            </div>
+                            <div class="intro-x flex text-slate-600 dark:text-slate-500 text-xs sm:text-sm mt-4">
+                                <div class="flex items-center mr-auto">
+                                    <!-- <input id="remember-me" type="checkbox" checked class="form-check-input border mr-2">
+                                    <label class="cursor-pointer select-none" for="remember-me">Remember me</label> -->
+                                </div>
+                                <a class="cursor-pointer" (click)="isForgotPassword = false">Back to Login</a> 
+                            </div>
+                            <div class="intro-x mt-5 xl:mt-8 text-center xl:text-left">
+                                <button type="submit" class="btn btn-primary py-3 px-4 w-full xl:w-32 xl:mr-3 align-top">Send Link 
+                                    <svg *ngIf="isLoad" width="16" height="16" viewBox="0 0 57 57" xmlns="http://www.w3.org/2000/svg" class="ml-2">
+                                        <g fill="none" fill-rule="evenodd">
+                                            <g transform="translate(1 1)">
+                                                <circle cx="5" cy="50" r="5" fill="#ffffff">
+                                                    <animate attributeName="cy" begin="0s" dur="2.2s" values="50;5;50;50" calcMode="linear"
+                                                        repeatCount="indefinite"></animate>
+                                                    <animate attributeName="cx" begin="0s" dur="2.2s" values="5;27;49;5" calcMode="linear"
+                                                        repeatCount="indefinite"></animate>
+                                                </circle>
+                                                <circle cx="27" cy="5" r="5" fill="#ffffff">
+                                                    <animate attributeName="cy" begin="0s" dur="2.2s" from="5" to="5" values="5;50;50;5" calcMode="linear"
+                                                        repeatCount="indefinite"></animate>
+                                                    <animate attributeName="cx" begin="0s" dur="2.2s" from="27" to="27" values="27;49;5;27"
+                                                        calcMode="linear" repeatCount="indefinite"></animate>
+                                                </circle>
+                                                <circle cx="49" cy="50" r="5" fill="#ffffff">
+                                                    <animate attributeName="cy" begin="0s" dur="2.2s" values="50;50;5;50" calcMode="linear"
+                                                        repeatCount="indefinite"></animate>
+                                                    <animate attributeName="cx" from="49" to="49" begin="0s" dur="2.2s" values="49;5;27;49"
+                                                        calcMode="linear" repeatCount="indefinite"></animate>
+                                                </circle>
+                                            </g>
+                                        </g>
+                                    </svg>    
+                                </button>
+                                <!-- <button routerLink="/register" class="btn btn-outline-secondary py-3 px-4 w-full xl:w-32 mt-3 xl:mt-0 align-top">Register</button> -->
+                            </div>
+                        </form>
+                    </ng-container>
+
+                </div>
+            </div>
+            <!-- END: Login Form -->
+
+        </div>
+    </div>
+</div>
